@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buku kas</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+<header id="top">
+  <button id="prev" aria-label="Bulan sebelumnya"></button><button id="mon" aria-haspopup="dialog">Bulan ini</button><button id="next" aria-label="Bulan berikutnya"></button>
+  <button id="eye" aria-label="Sembunyikan nominal" aria-pressed="false"></button>
+</header>
+<main id="main" tabindex="-1">
+<section id="v-beranda">
+  <div class="hero">
+    <p id="sall">Saldo sekarang</p>
+    <p id="sal">Rp 0</p>
+    <p class="pole a"><b>Masuk</b><span class="big" id="hin">Rp 0</span></p>
+    <svg id="weave" role="slider" tabindex="0" aria-label="Pemasukan dan pengeluaran per hari" aria-valuemin="1" aria-valuemax="31" aria-valuenow="1"></svg>
+    <p class="pole b"><b>Keluar</b><span class="big" id="hout">Rp 0</span></p>
+    <output id="rd"></output>
+  </div>
+  <div id="lim" hidden></div>
+  <div class="hd" id="hhd"><h2>Catatan terakhir</h2><button data-go="transaksi">Lihat semua</button></div>
+  <div id="hlist"></div>
+</section>
+<section id="v-transaksi" hidden>
+  <div class="tools">
+    <label class="srch"><span id="sic"></span><input class="fld" id="q" type="search" placeholder="Cari kategori, catatan, jumlah" aria-label="Cari catatan" autocomplete="off"></label>
+    <div class="seg" id="ftype" role="group" aria-label="Jenis"><button data-t="" aria-pressed="true">Semua</button><button data-t="in" aria-pressed="false">Masuk</button><button data-t="out" aria-pressed="false">Keluar</button></div>
+    <select class="fld" id="fcat" aria-label="Kategori"></select>
+  </div>
+  <p id="sum" class="mut"></p>
+  <div id="tlist"></div>
+</section>
+<section id="v-rekap" hidden>
+  <div class="find"><h1 id="fh"></h1><p id="fp" class="mut"></p><dl class="trio" id="trio"></dl></div>
+  <div class="cols">
+    <div><div class="ch"><h2>Per kategori</h2><div class="seg" id="rtype" role="group" aria-label="Jenis rekap"><button data-t="out" aria-pressed="true">Keluar</button><button data-t="in" aria-pressed="false">Masuk</button></div></div><div id="cats"></div></div>
+    <div><h2>Enam bulan terakhir</h2><p class="mut" style="font-size:14px;margin-bottom:6px">Biru masuk, merah keluar. Ketuk bulan buat buka rekapnya.</p><div id="six"></div><dl class="facts" id="facts" style="margin-top:14px"></dl></div>
+  </div>
+  <div class="acts"><button class="btn" id="xls"></button><button class="btn alt" id="cpy"></button></div>
+</section>
+<section id="v-atur" hidden>
+  <div style="background:var(--note);padding-block:14px 22px"><h1>Atur</h1></div>
+  <div class="set"><label for="sopen">Saldo awal</label><input class="fld" id="sopen" inputmode="numeric" placeholder="Rp 0" autocomplete="off"><p>Uang yang sudah kamu punya sebelum mulai mencatat. Ikut dihitung di saldo, tapi bukan pemasukan.</p></div>
+  <div class="set"><label for="slim">Batas belanja per bulan</label><input class="fld" id="slim" inputmode="numeric" placeholder="Tanpa batas" autocomplete="off"><p>Beranda bakal nunjukin sisa jatah dan kira-kira berapa per hari. Kosongkan kalau nggak perlu.</p></div>
+  <div class="set"><h2>Kategori keluar</h2><div class="clist" id="cout"></div></div>
+  <div class="set"><h2>Kategori masuk</h2><div class="clist" id="cin"></div></div>
+  <div class="set"><h2>Cadangan</h2><p>Semua catatan cuma ada di HP ini. Simpan cadangan ke Google Drive atau kirim ke diri sendiri, biar aman kalau HP hilang atau ganti.</p><div class="acts" style="padding-top:4px"><button class="btn" id="bk"></button><button class="btn alt" id="rs"></button></div><p id="bkt"></p><input type="file" id="rf" accept=".json,application/json,application/octet-stream" hidden></div>
+</section>
+</main>
+<nav aria-label="Menu utama"></nav>
+</div>
+<dialog id="sheet" aria-label="Catat transaksi">
+  <div class="dh"><div class="seg" id="ty" role="group" aria-label="Jenis catatan"><button type="button" data-t="out">Keluar</button><button type="button" data-t="in">Masuk</button></div><button type="button" data-x aria-label="Tutup"></button></div>
+  <form id="form">
+    <output id="amt" aria-live="polite">Rp 0</output>
+    <div id="pick" role="group" aria-label="Kategori"></div>
+    <div class="when"><button type="button" id="d0">Hari ini</button><button type="button" id="d1">Kemarin</button><input type="date" id="dt" aria-label="Tanggal lain"></div>
+    <input class="fld" id="nt" maxlength="120" placeholder="Catatan, misalnya nasi padang" aria-label="Catatan" autocomplete="off" enterkeyhint="done">
+    <div id="pad" role="group" aria-label="Papan angka"></div>
+    <p id="err" role="alert" hidden></p>
+    <div class="end"><button type="button" class="btn alt" id="del" aria-label="Hapus catatan" hidden></button><button class="btn" id="sv">Simpan pengeluaran</button></div>
+  </form>
+</dialog>
+<dialog id="mpick" aria-label="Pilih bulan"><div class="dh"><h2>Pilih bulan</h2><button type="button" data-x aria-label="Tutup"></button></div><div class="pad"><div class="yr"><button id="yp" aria-label="Tahun sebelumnya"></button><span class="big" id="yy"></span><button id="yn" aria-label="Tahun berikutnya"></button></div><div id="mgrid"></div></div></dialog>
+<dialog id="cdlg" aria-label="Kategori"><div class="dh"><h2 id="ch">Kategori baru</h2><button type="button" data-x aria-label="Tutup"></button></div><form class="pad" id="cform"><input class="fld" id="cn" maxlength="24" placeholder="Nama kategori" aria-label="Nama kategori" autocomplete="off"><div id="icons" role="group" aria-label="Ikon"></div><p id="cerr" role="alert" style="color:var(--outtx);font-weight:600" hidden></p><div class="end"><button type="button" class="btn alt" id="chide">Sembunyikan</button><button class="btn">Simpan kategori</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+
+<script src="xlsx.full.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

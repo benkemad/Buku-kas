@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Nomor versi naik sendiri tiap build di GitHub Actions
+def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'id.benkemad.bukukas'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'id.benkemad.bukukas'
+        minSdk 26
+        targetSdk 35
+        versionCode build
+        versionName "1.0.$build"
+    }
+    signingConfigs {
+        // Kunci debug tetap, supaya APK baru bisa dipasang di atas yang lama tanpa hapus data. Lihat README.
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

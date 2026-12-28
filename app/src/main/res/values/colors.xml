@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#FFFFFF</color>
+    <color name="note">#FBEAED</color>
+    <color name="icon_bg">#FBEAED</color>
+</resources>
