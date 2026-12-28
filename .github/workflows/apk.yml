@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew --no-daemon assembleRelease
       - run: cp app/build/outputs/apk/release/app-release.apk buku-kas.apk
       - uses: actions/upload-artifact@v4
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           name: apk
@@ -64,6 +64,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: apk
-      - run: gh release create "v1.0.$GITHUB_RUN_NUMBER" buku-kas.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Buku Kas 1.0.$GITHUB_RUN_NUMBER" --notes "Unduh buku-kas.apk di bawah, lalu buka filenya di HP untuk memasang."
+      - uses: actions/download-artifact@v4
+        with:
+          name: tangkapan-layar
+          path: layar
+      - run: cd layar && zip -q ../tangkapan-layar.zip *.png
+      - run: gh release create "v1.0.$GITHUB_RUN_NUMBER" buku-kas.apk tangkapan-layar.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Buku Kas 1.0.$GITHUB_RUN_NUMBER" --notes "Unduh buku-kas.apk di bawah, lalu buka filenya di HP untuk memasang."
         env:
           GH_TOKEN: ${{ github.token }}
