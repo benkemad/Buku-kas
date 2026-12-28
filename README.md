@@ -4,7 +4,7 @@ Aplikasi Android untuk mencatat pemasukan dan pengeluaran. Semua data disimpan d
 
 ## Pasang di HP
 
-1. Buka tab **Releases** di repo ini dari browser HP (login dulu ke GitHub kalau repo ini privat).
+1. Buka tab **Releases** di repo ini dari browser HP.
 2. Unduh `buku-kas.apk` dari rilis paling atas, lalu buka filenya.
 3. Kalau Android bertanya, izinkan browser memasang aplikasi.
 
@@ -33,7 +33,7 @@ Untuk mencoba tampilannya di komputer, jalankan `python3 -m http.server -d app/s
 
 ## Kunci tanda tangan
 
-APK ditandatangani dengan `app/debug.keystore`, kunci debug dengan sandi umum `android`. Kunci ini sengaja disimpan di repo supaya setiap APK baru bisa dipasang di atas yang lama. Cukup untuk pemakaian pribadi. Sebelum masuk Play Store, buat kunci rilis sendiri dan simpan di GitHub Secrets.
+APK ditandatangani dengan `app/debug.keystore`, kunci debug dengan sandi umum `android`. Kunci ini sengaja disimpan di repo supaya setiap APK baru bisa dipasang di atas yang lama. Artinya siapa pun bisa membuat APK dengan tanda tangan yang sama, jadi pasang APK hanya dari Releases di repo ini. Sebelum dibagikan luas atau masuk Play Store, buat kunci rilis sendiri dan simpan di GitHub Secrets.
 
 ## Lisensi pihak ketiga
 
